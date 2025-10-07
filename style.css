@@ -1,0 +1,142 @@
+
+/* style.css - Con el Alma (beige & light brown palette) */
+/* Coffee/wood texture simulated with layered gradients, no external images */
+
+:root{
+  --bg:#f7efe6;
+  --card:#fffaf5;
+  --accent:#b79061;
+  --dark:#6b4a2f;
+  --muted:#a89a8b;
+  --shadow: 0 6px 18px rgba(0,0,0,0.06);
+  --glass: rgba(255,255,255,0.6);
+  --whatsapp: #25D366;
+  --instagram: linear-gradient(45deg, #f09433, #e6683c, #cc2a7a, #bc1888, #4c68d7);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:
+    /* subtle diagonal wood grain */
+    repeating-linear-gradient( -45deg, rgba(107,74,47,0.03) 0 6px, rgba(255,255,255,0.0) 6px 12px),
+    /* slight warm vertical grain */
+    linear-gradient(180deg, rgba(215,186,146,0.04), rgba(215,186,146,0.02)),
+    var(--bg);
+  color:var(--dark);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding-bottom:120px; /* space for floating buttons */
+}
+
+/* Header */
+.header{
+  background: linear-gradient(90deg, rgba(183,141,98,0.06), rgba(183,141,98,0.02));
+  padding:18px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter: blur(4px);
+  border-bottom:1px solid rgba(107,74,47,0.06);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.brand .logo{
+  width:56px;height:56px;border-radius:12px;
+  background: linear-gradient(180deg, rgba(183,141,98,0.18), rgba(183,141,98,0.08));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow);
+  font-weight:700;color:var(--dark);
+  font-size:14px;
+}
+.brand h1{margin:0;font-size:18px;line-height:1;}
+.brand p{margin:0;font-size:12px;color:var(--muted)}
+
+/* Navigation on index */
+.container{max-width:1100px;margin:22px auto;padding:0 18px;}
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+
+/* Card */
+.card{
+  background:var(--card);
+  padding:18px;border-radius:14px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(107,74,47,0.04);
+}
+.card h3{margin:0 0 8px 0}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .btn{
+  margin-top:12px;
+  display:inline-block;padding:10px 14px;border-radius:10px;
+  background:var(--accent);color:white;text-decoration:none;font-weight:600;
+  box-shadow:0 6px 12px rgba(183,141,98,0.12);
+}
+
+/* Section header inside pages */
+.section-header{
+  margin:18px 0;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;
+}
+.section-header h2{margin:0;font-size:20px}
+.backlink{
+  font-size:14px;color:var(--muted);text-decoration:none;
+}
+
+/* Menu list */
+.menu{
+  display:grid;gap:10px;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+}
+.item{
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));
+  padding:12px;border-radius:10px;border:1px solid rgba(107,74,47,0.04);
+  display:flex;justify-content:space-between;align-items:center;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+}
+.item .name{font-weight:600}
+.item .price{color:var(--dark);font-weight:700}
+
+/* Floating contact buttons */
+.floater{
+  position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:12px;z-index:120;
+}
+.floater a{
+  width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:white;text-decoration:none;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,0.12);
+  transform:translateY(0);transition:transform 0.18s ease, box-shadow 0.18s;
+}
+.floater a:hover{transform:translateY(-6px);box-shadow:0 18px 30px rgba(0,0,0,0.16)}
+.whatsapp{background:var(--whatsapp);border:3px solid rgba(255,255,255,0.08)}
+.instagram{
+  background:var(--instagram);
+  background-clip: padding-box;
+  border:3px solid rgba(255,255,255,0.06);
+}
+
+/* Footer note */
+.footer{max-width:1100px;margin:34px auto 70px;padding:0 18px;color:var(--muted);font-size:13px;text-align:center}
+
+/* Responsive tweaks */
+@media (max-width:520px){
+  .brand h1{font-size:16px}
+  .brand p{font-size:11px}
+  .card{padding:14px}
+  .floater a{width:48px;height:48px}
+}
+
+/* Small helper */
+.badge{background:rgba(183,141,98,0.12);padding:6px 8px;border-radius:8px;font-size:13px;color:var(--dark)}
